@@ -1,0 +1,48 @@
+type StudentId = nat;
+type Student = 
+ record {
+   contactNumber: text;
+   houseName: text;
+   id: StudentId;
+   monthlyFee: nat;
+   name: text;
+   parentName: text;
+   paymentStatus: PaymentStatus;
+ };
+type PaymentStatus = 
+ variant {
+   Paid;
+   Pending;
+ };
+type FinanceSummary = 
+ record {
+   studentCount: nat;
+   totalExpected: nat;
+   totalPaid: nat;
+   totalPending: nat;
+ };
+type AttendanceRecord = 
+ record {
+   date: text;
+   present: bool;
+   studentId: StudentId;
+ };
+service : {
+  addStudent: (name: text, contactNumber: text, parentName: text, houseName:
+   text) -> (Student);
+  deleteStudent: (id: StudentId) -> (bool);
+  exportData: () -> (text);
+  getAttendanceByDate: (date: text) -> (vec AttendanceRecord);
+  getAttendanceByMonth: (yearMonth: text) -> (vec AttendanceRecord);
+  getFinanceSummary: () -> (FinanceSummary);
+  getStudent: (id: StudentId) -> (opt Student);
+  getStudents: () -> (vec Student);
+  importData: (json: text) -> (bool);
+  markAttendance: (studentId: nat, date: text, present: bool) -> ();
+  resetAllData: () -> ();
+  updatePaymentStatus: (id: StudentId, status: PaymentStatus) -> (bool);
+  updatePin: (currentPin: text, newPin: text) -> (bool);
+  updateStudent: (id: StudentId, name: text, contactNumber: text, parentName:
+   text, houseName: text) -> (bool);
+  verifyPin: (inputPin: text) -> (bool);
+}

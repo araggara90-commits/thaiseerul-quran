@@ -1,0 +1,33 @@
+// Version: 1.0.0
+type AttendanceRecord__699091857 =
+  {date : Text; present : Bool; studentId : StudentId__585118929};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type PaymentStatus__1050999476 = {#Paid; #Pending};
+type StudentId__585118929 = Nat;
+type Student__26715999 =
+  {
+    contactNumber : Text;
+    houseName : Text;
+    id : StudentId__585118929;
+    monthlyFee : Nat;
+    name : Text;
+    parentName : Text;
+    paymentStatus : PaymentStatus__1050999476
+  };
+actor {
+  stable adminPin : {var value : Text};
+  stable attendance :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AttendanceRecord__699091857]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextStudentId : {var value : Nat};
+  stable students :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Student__26715999]];
+      var elementIndex : Nat__490723111
+    }
+};

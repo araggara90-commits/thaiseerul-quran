@@ -1,0 +1,22 @@
+{
+  "overview": "Thaiseerul Quran is a PIN-protected admin dashboard for managing a Quran class — students, attendance, and finances — with a beautiful Islamic design theme in white, green, and gold.",
+  "features": [
+    "PIN login with 4-digit authentication",
+    "Islamic-themed dashboard with Bismillah calligraphy and owner details",
+    "Full student CRUD with payment status tracking",
+    "Monthly attendance calendar with per-day student tracking",
+    "Finance dashboard with auto-calculated totals",
+    "Settings page with PIN change, data reset, backup and restore"
+  ],
+  "category": "productivity",
+  "tags": [
+    "quran",
+    "islamic",
+    "education",
+    "class-management",
+    "attendance",
+    "finance",
+    "admin-dashboard"
+  ],
+  "last_updated": "2026-04-29T17:33:06.402Z"
+}

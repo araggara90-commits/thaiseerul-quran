@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Cairo";
+    --font-body: "Poppins";
+    --font-mono: "Geist Mono";
+    --radius: 0.75rem;
+
+    /* Islamic White + Light backgrounds */
+    --background: 0.98 0.005 100;
+    --foreground: 0.18 0.02 248;
+    --card: 1.0 0 0;
+    --card-foreground: 0.18 0.02 248;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.18 0.02 248;
+
+    /* Islamic Green primary (#06844a approx) */
+    --primary: 0.45 0.15 152.5;
+    --primary-foreground: 0.99 0 0;
+
+    /* Soft secondary */
+    --secondary: 0.93 0.01 152;
+    --secondary-foreground: 0.18 0.02 248;
+    --muted: 0.93 0.01 152;
+    --muted-foreground: 0.5 0.01 248;
+
+    /* Gold accent (#d4af37 approx) */
+    --accent: 0.73 0.18 85.5;
+    --accent-foreground: 0.15 0.02 248;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.01 152;
+    --input: 0.88 0.01 152;
+    --ring: 0.45 0.15 152.5;
+
+    --chart-1: 0.45 0.15 152.5;
+    --chart-2: 0.73 0.18 85.5;
+    --chart-3: 0.55 0.22 25;
+    --chart-4: 0.6 0.12 185;
+    --chart-5: 0.35 0.15 152.5;
+
+    --sidebar: 0.98 0.005 100;
+    --sidebar-foreground: 0.18 0.02 248;
+    --sidebar-primary: 0.45 0.15 152.5;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.73 0.18 85.5;
+    --sidebar-accent-foreground: 0.15 0.02 248;
+    --sidebar-border: 0.88 0.01 152;
+    --sidebar-ring: 0.45 0.15 152.5;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-family: "Poppins", "DM Sans", sans-serif;
+  }
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .font-display {
+    font-family: "Cairo", "Lora", serif;
+  }
+
+  .font-body {
+    font-family: "Poppins", "DM Sans", sans-serif;
+  }
+
+  .islamic-pattern-bg {
+    background-color: oklch(var(--background));
+    background-image: repeating-linear-gradient(
+        45deg,
+        oklch(var(--primary) / 0.04) 0px,
+        oklch(var(--primary) / 0.04) 1px,
+        transparent 1px,
+        transparent 12px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        oklch(var(--primary) / 0.04) 0px,
+        oklch(var(--primary) / 0.04) 1px,
+        transparent 1px,
+        transparent 12px
+      );
+  }
+
+  .islamic-header-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.38 0.15 152.5) 0%,
+      oklch(0.45 0.15 152.5) 50%,
+      oklch(0.4 0.14 158) 100%
+    );
+  }
+
+  .gold-accent {
+    color: oklch(var(--accent));
+  }
+
+  .gold-highlight {
+    background: oklch(var(--accent) / 0.12);
+    border-left: 3px solid oklch(var(--accent));
+  }
+
+  .gold-border {
+    border-color: oklch(var(--accent));
+  }
+
+  .card-elevated {
+    box-shadow: 0 2px 8px oklch(0 0 0 / 0.06), 0 1px 3px oklch(0 0 0 / 0.04);
+  }
+
+  .card-islamic {
+    border-top: 3px solid oklch(var(--accent));
+    box-shadow: 0 2px 12px oklch(var(--primary) / 0.08), 0 1px 3px
+      oklch(0 0 0 / 0.04);
+  }
+
+  .text-bismillah {
+    font-family: "Cairo", serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  /* Any Arabic-language text element */
+  .font-arabic {
+    font-family: "Cairo", serif;
+    font-weight: 600;
+  }
+
+  /* Ensure RTL elements get Cairo font */
+  [dir="rtl"],
+  [lang="ar"] {
+    font-family: "Cairo", serif;
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(var(--muted)) 0%,
+      oklch(var(--secondary)) 50%,
+      oklch(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .fade-in {
+    animation: fadeIn 0.4s ease-out both;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .slide-up {
+    animation: slideUp 0.3s ease-out both;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
